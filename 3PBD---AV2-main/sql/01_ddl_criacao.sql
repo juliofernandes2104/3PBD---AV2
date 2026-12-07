@@ -1,7 +1,3 @@
--- ============================================================
--- 01_ddl_criacao.sql
--- Modelo Físico (MySQL 8+) - Albergue do Sr. Almeida
--- ============================================================
 
 DROP DATABASE IF EXISTS albergue_almeida;
 CREATE DATABASE albergue_almeida
@@ -102,9 +98,8 @@ CREATE TABLE pagamento (
   CONSTRAINT chk_valor_pagamento CHECK (valor > 0)
 );
 
--- ============================================================
--- TRIGGER: Regra de cancelamento (até 3 dias antes do check-in)
--- ============================================================
+-- TRIGGER
+
 DELIMITER //
 CREATE TRIGGER trg_validar_cancelamento_reserva
 BEFORE UPDATE ON reserva

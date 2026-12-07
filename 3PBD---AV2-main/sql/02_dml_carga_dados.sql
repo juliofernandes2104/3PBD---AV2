@@ -1,7 +1,4 @@
--- ============================================================
--- 02_dml_carga_dados.sql
--- Carga inicial (INSERT) + Exemplos de UPDATE e DELETE
--- ============================================================
+
 
 USE albergue_almeida;
 
@@ -78,9 +75,7 @@ INSERT INTO pagamento (id_reserva, valor, status, bandeira_cartao, ultimos_4_dig
 (2, 1040.00, 'Aprovado', 'Mastercard', '9911', 'AUTH-2026-0003'),
 (3, 225.00,  'Aprovado', 'Elo',        '1234', 'AUTH-2026-0004');
 
--- ============================================================
 -- EXEMPLOS DE UPDATE
--- ============================================================
 
 -- Atualizar telefone de um cliente
 UPDATE cliente
@@ -102,9 +97,7 @@ UPDATE pagamento
 SET status = 'Estornado'
 WHERE id_reserva = 3 AND status = 'Aprovado';
 
--- ============================================================
 -- EXEMPLOS DE DELETE
--- ============================================================
 
 -- Remover uma característica associada a uma vaga
 DELETE FROM vaga_caracteristica
