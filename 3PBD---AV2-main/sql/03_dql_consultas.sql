@@ -48,21 +48,3 @@ INNER JOIN vaga_caracteristica vc ON vc.id_vaga = v.id
 INNER JOIN caracteristica c ON c.id = vc.id_caracteristica
 ORDER BY q.numero, v.codigo;
 
--- 4. Listar as reservas realizadas (cliente, quarto e vaga)
-SELECT
-  r.id AS id_reserva,
-  cli.nome AS cliente,
-  cli.tipo_cliente,
-  q.numero AS quarto,
-  v.codigo AS vaga,
-  r.data_checkin,
-  r.data_checkout,
-  r.quarto_inteiro,
-  r.status,
-  r.valor_total
-FROM reserva r
-INNER JOIN cliente cli ON cli.id = r.id_cliente
-INNER JOIN reserva_vaga rv ON rv.id_reserva = r.id
-INNER JOIN vaga v ON v.id = rv.id_vaga
-INNER JOIN quarto q ON q.id = v.id_quarto
-ORDER BY r.data_checkin;
